@@ -16,23 +16,49 @@ function socialIcon(name: string) {
   return "mail" as const;
 }
 
-function ProjectThumb({ accent, title }: { accent: string; title: string }) {
+function ProjectThumb({
+  accent,
+  title,
+  image,
+}: {
+  accent: string;
+  title: string;
+  image?: string;
+}) {
   return (
     <div
-      className="relative mt-2 h-12 w-[100px] shrink-0 overflow-hidden rounded border border-slate-200/10 bg-slate-800 shadow-sm sm:mt-0"
+      className="relative mt-2 aspect-[16/9] w-full overflow-hidden rounded-lg border border-slate-200/10 bg-slate-800 shadow-md sm:mt-0"
       aria-hidden
     >
-      <div
-        className="absolute inset-0 opacity-80"
-        style={{
-          background: `linear-gradient(135deg, ${accent}33, #0f172a 70%)`,
-        }}
-      />
-      <div className="absolute inset-x-2 top-2 h-1.5 rounded-sm bg-white/15" />
-      <div className="absolute inset-x-2 top-5 space-y-1">
-        <div className="h-1 w-3/4 rounded-sm bg-white/10" />
-        <div className="h-1 w-1/2 rounded-sm bg-white/10" />
-      </div>
+      {image ? (
+        <img
+          src={image}
+          alt=""
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+      ) : (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(135deg, ${accent}55, #0f172a 75%)`,
+            }}
+          />
+          <div className="absolute inset-x-3 top-3 flex items-center justify-between">
+            <div className="h-1.5 w-1.5 rounded-full bg-white/30" />
+            <div className="flex gap-1">
+              <div className="h-1.5 w-1.5 rounded-full bg-white/20" />
+              <div className="h-1.5 w-1.5 rounded-full bg-white/20" />
+              <div className="h-1.5 w-1.5 rounded-full bg-white/20" />
+            </div>
+          </div>
+          <div className="absolute inset-x-3 bottom-3">
+            <div className="mb-1.5 h-1.5 w-2/3 rounded-sm bg-white/25" />
+            <div className="h-1 w-1/2 rounded-sm bg-white/15" />
+          </div>
+        </>
+      )}
       <span className="sr-only">{title} preview</span>
     </div>
   );
@@ -325,7 +351,11 @@ export default function Home() {
                         </ul>
                       </div>
                       <div className="z-10 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                        <ProjectThumb accent={project.accent} title={project.title} />
+                        <ProjectThumb
+                          accent={project.accent}
+                          title={project.title}
+                          image={project.image}
+                        />
                       </div>
                     </div>
                   </li>

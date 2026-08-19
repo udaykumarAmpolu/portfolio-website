@@ -1,3 +1,6 @@
+import freedImage from "./assets/freed.png";
+import codeDxImage from "./assets/code-dx.png";
+
 export const profile = {
   name: "Uday Kumar Ampolu",
   role: "Staff Software Engineer",
@@ -39,8 +42,8 @@ export const experience = [
   {
     range: "2019 — 2022",
     title: "Software Developer",
-    company: "IooLabs",
-    href: "#",
+    company: "Ioo Labs",
+    href: "https://freed.care/",
     previous: [] as string[],
     summary:
       "Designed the Scala service architecture for Freedops, a debt-settlement lead and case platform. Built an internal ERP for employee records and operations, plus a loan engine for EMI, tenure, and credit-score eligibility. Shipped JSON/XML REST APIs, automated production data jobs, and owned git branching and deploys for a team of ten.",
@@ -50,58 +53,27 @@ export const experience = [
 
 export const projects = [
   {
-    title: "Code Dx tool connectors",
+    title: "CodeDx (Software Risk Manager) ",
     year: "2022",
     featured: true,
-    href: "https://www.blackduck.com",
+    href: "https://www.blackduck.com/software-risk-manager.html",
+    image: codeDxImage,
     summary:
       "Integrated 15+ third-party SAST, DAST, and SCA tools into Code Dx, normalizing findings into one correlation model so security teams can see risk in a single place.",
-    tags: ["Scala", "SARIF", "OWASP", "CVE"],
-    meta: "15+ connectors",
+    tags: ["Scala", "React", "MariaDb", "CVE", "SAST", "DAST", "SCA"],
+    meta: "AppSec Product",
     accent: "#2dd4bf",
   },
   {
-    title: "Finding-triage approval system",
-    year: "2023",
-    featured: true,
-    href: "https://www.blackduck.com",
-    summary:
-      "Multi-level approval workflows for vulnerability triage. Built with Play, Akka, and Cats so enterprise customers can move a finding from detection to signed-off exception without leaving the platform.",
-    tags: ["Play", "Akka", "Cats", "fs2"],
-    meta: "Enterprise workflows",
-    accent: "#38bdf8",
-  },
-  {
-    title: "Freedops",
+    title: "Freed",
     year: "2019",
     featured: true,
-    href: "#",
+    href: "https://freed.care/",
+    image: freedImage,
     summary:
       "Core Scala services for a debt-settlement lead and case management platform, including the APIs that connected the product to its consumers.",
     tags: ["Scala", "REST", "JSON/XML"],
-    meta: "IooLabs",
+    meta: "Fintech Product",
     accent: "#818cf8",
-  },
-  {
-    title: "Loan calculation engine",
-    year: "2020",
-    featured: true,
-    href: "#",
-    summary:
-      "EMI and tenure calculation with eligibility checks against applicant credit score, used inside the Freedops underwriting flow.",
-    tags: ["Scala", "REST"],
-    meta: "",
-    accent: "#f59e0b",
-  },
-  {
-    title: "Internal ERP",
-    year: "2021",
-    featured: false,
-    href: "#",
-    summary:
-      "Employee records and day-to-day operations for IooLabs, plus automation of production data jobs that used to be done by hand.",
-    tags: ["Scala", "MySQL"],
-    meta: "IooLabs",
-    accent: "#fb7185",
   },
 ];
