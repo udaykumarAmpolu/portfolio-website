@@ -29,6 +29,12 @@ npm run build    # production bundle in dist/
 npm run preview  # serve the production build
 ```
 
+## Deploy
+
+The live site is **[itsudaykumar.online](https://itsudaykumar.online)**, served with **GitHub Pages** from this repo (`main` → GitHub Actions). DNS already points at GitHub’s Pages IPs; the custom domain is set in Pages settings and `public/CNAME`.
+
+Push to `main` to rebuild. Or run the **Deploy to GitHub Pages** workflow from the Actions tab.
+
 ## Résumé
 
 The PDF is served from [`public/Uday_Ampolu_Staff_Engineer_Resume.pdf`](public/Uday_Ampolu_Staff_Engineer_Resume.pdf) and linked as **View Full Résumé** on the site.
